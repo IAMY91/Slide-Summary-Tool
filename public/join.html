@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FolienAI – Mitmachen</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar"><h1>FolienAI</h1><span class="sub" id="evt"></span></header>
+
+  <main class="mobile">
+    <section id="intro" class="card" style="display:flex;flex-direction:column;gap:14px">
+      <h2 style="margin:0">Sprich frei los!</h2>
+      <p class="muted" style="margin:0">Du hast 2 Minuten Zeit. Deine Aufnahme wird per KI zusammengefasst und fließt in die gemeinsame Folie ein.</p>
+      <div id="infoBox" class="hidden" style="background:var(--card);border-radius:8px;padding:12px">
+        <div id="infoText" style="white-space:pre-wrap"></div>
+      </div>
+      <div id="qBoxIntro" class="hidden"><strong>Leitfragen</strong><ol class="qs"></ol></div>
+      <label>Dein Name (optional)
+        <input id="name" type="text" maxlength="40" autocomplete="given-name">
+      </label>
+      <button id="start">🎤 Mikrofon freigeben &amp; starten</button>
+      <div id="err" class="error"></div>
+    </section>
+
+    <section id="rec" class="card hidden">
+      <div class="muted"><span class="pulse"></span>Aufnahme läuft</div>
+      <div id="timer" class="timer rec">02:00</div>
+      <div class="ring"><div id="bar"></div></div>
+      <p class="muted">Die Zeit zählt rückwärts. Du kannst jederzeit vorzeitig beenden.</p>
+      <div id="qBoxRec" class="hidden"><strong>Leitfragen</strong><ol class="qs"></ol></div>
+      <button id="stop" class="danger" style="width:100%">Fertig</button>
+    </section>
+
+    <section id="done" class="card hidden" style="text-align:center">
+      <h2 id="doneTitle" style="margin-top:0">Hochladen …</h2>
+      <p id="doneText" class="muted"></p>
+    </section>
+  </main>
+  <script src="theme.js"></script>
+  <script src="join.js"></script>
+</body>
+</html>

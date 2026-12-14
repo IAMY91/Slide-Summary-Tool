@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FolienAI – Host</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>FolienAI</h1><span class="sub">Eure Stimmen → eine Folie</span>
+  </header>
+
+  <main id="start" class="mobile" style="max-width:560px;margin-top:40px">
+    <div class="card" style="display:flex;flex-direction:column;gap:14px">
+      <h2 style="margin:0">Neue Runde starten</h2>
+      <label>Titel der Veranstaltung (optional)
+        <input id="title" type="text" maxlength="100" placeholder="z. B. Teamtag 2026">
+      </label>
+      <label>Infotext für die Teilnehmenden (optional)
+        <textarea id="info" rows="3" maxlength="1000" placeholder="Worum geht es? Was passiert mit den Aufnahmen?"></textarea>
+      </label>
+      <label>Leitfragen (optional, eine pro Zeile, max. 8)
+        <textarea id="questions" rows="4" placeholder="Was lief gut?&#10;Was wünscht ihr euch für nächstes Jahr?"></textarea>
+      </label>
+      <label>Anzahl Folien im Ergebnis
+        <select id="slideCount">
+          <option value="1">1 Folie</option>
+          <option value="2">2 Folien</option>
+          <option value="3" selected>3 Folien</option>
+          <option value="4">4 Folien</option>
+          <option value="5">5 Folien</option>
+        </select>
+      </label>
+      <button id="create">Session erstellen</button>
+      <div id="startErr" class="error"></div>
+    </div>
+  </main>
+
+  <main id="app" class="layout hidden">
+    <aside class="side">
+      <div class="card">
+        <h3 style="margin-top:0">Mitmachen per QR-Code</h3>
+        <div id="qr"></div>
+        <p id="joinUrl" class="muted"></p>
+        <p id="httpsWarn" class="error hidden">Achtung: Ohne HTTPS verweigern Handys den Mikrofon-Zugriff. PUBLIC_URL auf eine https-Adresse setzen.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Infotext &amp; Leitfragen</h3>
+        <label class="muted">Infotext
+          <textarea id="infoEdit" rows="3" maxlength="1000"></textarea>
+        </label>
+        <label class="muted">Leitfragen (eine pro Zeile)
+          <textarea id="questionsEdit" rows="4"></textarea>
+        </label>
+        <label class="muted" style="margin-top:10px">Anzahl Folien
+          <select id="slideCountEdit">
+            <option value="1">1 Folie</option>
+          <option value="2">2 Folien</option>
+          <option value="3" selected>3 Folien</option>
+          <option value="4">4 Folien</option>
+          <option value="5">5 Folien</option>
+          </select>
+        </label>
+        <button id="saveSettings" class="secondary" style="margin-top:10px">Speichern</button>
+        <span id="saveMsg" class="muted"></span>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Beiträge (<span id="count">0</span>)</h3>
+        <ul id="voices" class="voices"></ul>
+      </div>
+    </aside>
+
+    <section>
+      <div class="actions">
+        <button id="gen" disabled>Folien erzeugen</button>
+        <button id="full" class="secondary hidden">Vollbild</button>
+        <a id="dl" class="btn secondary hidden" href="#">PPTX herunterladen</a>
+      </div>
+      <div id="err" class="error"></div>
+      <div id="slideHost"><div class="placeholder">Sobald Beiträge eingegangen sind, hier „Folien erzeugen“ klicken.</div></div>
+    </section>
+  </main>
+
+  <script src="theme.js"></script>
+  <script src="slide.js"></script>
+  <script src="cooking.js"></script>
+  <script src="host.js"></script>
+</body>
+</html>
