@@ -18,7 +18,7 @@ async function start() {
     const res = await fetch('/api/sessions', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        title: $('title').value, info: $('info').value, questions: $('questions').value, slideCount: $('slideCount').value,
+        title: $('title').value, info: $('info').value, questions: $('questions').value, slideCount: $('slideCount').value, minutes: $('minutes').value,
       }),
     });
     const s = await res.json();
@@ -41,6 +41,7 @@ async function showApp() {
   $('infoEdit').value = cur.info || '';
   $('questionsEdit').value = (cur.questions || []).join('\n');
   $('slideCountEdit').value = String(cur.slideCount ?? 3);
+  $('minutesEdit').value = String(cur.minutes ?? 2);
   poll();
   state.pollTimer = setInterval(poll, 2000);
 }
@@ -160,10 +161,10 @@ async function saveSettings() {
   try {
     const res = await api(`/api/sessions/${state.id}`, {
       method: 'PATCH',
-      body: JSON.stringify({ info: $('infoEdit').value, questions: $('questionsEdit').value, slideCount: $('slideCountEdit').value }),
+      body: JSON.stringify({ info: $('infoEdit').value, questions: $('questionsEdit').value, slideCount: $('slideCountEdit').value, minutes: $('minutesEdit').value }),
     });
     $('questionsEdit').value = res.questions.join('\n');
-    $('saveMsg').textContent = ' Gespeichert – gilt ab der nächsten Erzeugung bzw. sofort für Teilnehmende.';
+    $('saveMsg').textContent = ' Gespeichert – Sprechzeit gilt für alle, die danach die Aufnahme starten.';
   } catch (e) { $('saveMsg').textContent = ` ${e.message}`; }
 }
 

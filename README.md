@@ -1,6 +1,6 @@
 # FolienAI
 
-Teilnehmende scannen einen QR-Code, sprechen bis zu 2 Minuten ins Handy-Mikro, ein KI-Modell transkribiert
+Teilnehmende scannen einen QR-Code, sprechen nach einer Bestätigung („Aufnahme starten?“) bis zu 1–6 Minuten (vom Host je Runde einstellbar) ins Handy-Mikro, ein KI-Modell transkribiert
 und fasst alle Beiträge zu 1–5 Folien zusammen – Anzeige im Browser (Durchklicken, Vollbild) und PPTX-Download.
 Marke, Farben, Schrift, KI-Zugang und (optional) die PowerPoint-Vorlage sind frei konfigurierbar.
 

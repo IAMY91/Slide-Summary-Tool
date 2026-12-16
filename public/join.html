@@ -12,7 +12,7 @@
   <main class="mobile">
     <section id="intro" class="card" style="display:flex;flex-direction:column;gap:14px">
       <h2 style="margin:0">Sprich frei los!</h2>
-      <p class="muted" style="margin:0">Du hast 2 Minuten Zeit. Deine Aufnahme wird per KI zusammengefasst und fließt in die gemeinsame Folie ein.</p>
+      <p class="muted" style="margin:0">Du hast <strong id="minutesText">2 Minuten</strong> Zeit. Deine Aufnahme wird per KI zusammengefasst und fließt in die gemeinsame Folie ein.</p>
       <div id="infoBox" class="hidden" style="background:var(--card);border-radius:8px;padding:12px">
         <div id="infoText" style="white-space:pre-wrap"></div>
       </div>
@@ -20,8 +20,16 @@
       <label>Dein Name (optional)
         <input id="name" type="text" maxlength="40" autocomplete="given-name">
       </label>
-      <button id="start">🎤 Mikrofon freigeben &amp; starten</button>
+      <button id="start">Weiter</button>
       <div id="err" class="error"></div>
+    </section>
+
+    <section id="confirm" class="card hidden" style="text-align:center;display:flex;flex-direction:column;gap:14px">
+      <h2 style="margin:0">Aufnahme starten?</h2>
+      <p class="muted" style="margin:0">Du hast <span id="confirmMinutes">2 Minuten</span> Zeit. Beim Start fragt dein Browser nach dem Mikrofon.</p>
+      <button id="yes">Ja, Aufnahme starten</button>
+      <button id="no" class="secondary">Zurück</button>
+      <div id="err2" class="error"></div>
     </section>
 
     <section id="rec" class="card hidden">

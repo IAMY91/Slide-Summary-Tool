@@ -74,7 +74,7 @@ app.patch('/api/sessions/:id', (req, res) => {
   const s = hostSession(req, res);
   if (!s) return;
   S.updateSettings(s, req.body || {});
-  res.json({ info: s.info, questions: s.questions, slideCount: s.slideCount });
+  res.json({ info: s.info, questions: s.questions, slideCount: s.slideCount, minutes: s.minutes });
 });
 
 // Teilnehmer-Sicht

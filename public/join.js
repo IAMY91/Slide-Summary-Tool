@@ -2,7 +2,8 @@ const $ = (id) => document.getElementById(id);
 const sessionId = new URLSearchParams(location.search).get('s');
 let maxSeconds = 120;
 
-const show = (name) => ['intro', 'rec', 'done'].forEach((n) => $(n).classList.toggle('hidden', n !== name));
+const show = (name) => ['intro', 'confirm', 'rec', 'done'].forEach((n) => $(n).classList.toggle('hidden', n !== name));
+const minLabel = (s) => `${s / 60} ${s === 60 ? 'Minute' : 'Minuten'}`;
 const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
 function pickMime() {
@@ -13,14 +14,15 @@ function pickMime() {
 (async () => {
   try {
     if (!sessionId) throw new Error('Ungültiger Link – bitte QR-Code erneut scannen.');
-    const [cfg, s] = await Promise.all([
-      fetch('/api/config').then((r) => r.json()),
+    const [, s] = await Promise.all([
+      window.themeReady,
       fetch(`/api/sessions/${encodeURIComponent(sessionId)}/public`).then(async (r) => {
         if (!r.ok) throw new Error('Diese Runde existiert nicht (mehr).');
         return r.json();
       }),
     ]);
-    maxSeconds = cfg.maxSeconds;
+    maxSeconds = s.maxSeconds || 120;
+    $('minutesText').textContent = $('confirmMinutes').textContent = minLabel(maxSeconds);
     $('evt').textContent = s.title;
     if (s.info) { $('infoText').textContent = s.info; $('infoBox').classList.remove('hidden'); }
     if (s.questions?.length) {
@@ -35,16 +37,16 @@ function pickMime() {
 })();
 
 async function record() {
-  $('err').textContent = '';
+  $('err2').textContent = '';
   if (!navigator.mediaDevices?.getUserMedia) {
-    $('err').textContent = 'Mikrofon nicht verfügbar. Die Seite muss über HTTPS geöffnet werden.';
+    $('err2').textContent = 'Mikrofon nicht verfügbar. Die Seite muss über HTTPS geöffnet werden.';
     return;
   }
   let stream;
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
   } catch (e) {
-    $('err').textContent = 'Mikrofon-Zugriff verweigert. Bitte in den Browser-Einstellungen erlauben.';
+    $('err2').textContent = 'Mikrofon-Zugriff verweigert. Bitte in den Browser-Einstellungen erlauben.';
     return;
   }
 
@@ -122,4 +124,7 @@ async function upload(blob) {
   }
 }
 
-$('start').addEventListener('click', record);
+// Erst bestätigen lassen, dann Mikrofon anfordern und aufnehmen
+$('start').addEventListener('click', () => { $('err').textContent = ''; $('err2').textContent = ''; show('confirm'); });
+$('no').addEventListener('click', () => show('intro'));
+$('yes').addEventListener('click', record);
