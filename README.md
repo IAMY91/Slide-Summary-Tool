@@ -4,6 +4,8 @@ Teilnehmende scannen einen QR-Code, sprechen nach einer Bestätigung („Aufnahm
 und fasst alle Beiträge zu 1–5 Folien zusammen – Anzeige im Browser (Durchklicken, Vollbild) und PPTX-Download.
 Marke, Farben, Schrift, KI-Zugang und (optional) die PowerPoint-Vorlage sind frei konfigurierbar.
 
+Eine ausführliche Schritt-für-Schritt-Anleitung steht in [ANLEITUNG.md](ANLEITUNG.md).
+
 ## Start
     npm install
     copy .env.example .env      # LLM_* ausfüllen (oder DEMO_MODE=1 zum Ausprobieren ohne KI)

@@ -11,3 +11,6 @@ node_modules
 # Eigene Firmenvorlage (kann intern/urheberrechtlich geschützt sein, nicht öffentlich ablegen).
 # Lokal erzeugen: node scripts/make-template.js "<pfad zur Bibliothek.pptx>"
 template/
+
+# Verpackte Weitergabe-ZIPs
+dist/
